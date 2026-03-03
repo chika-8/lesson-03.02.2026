@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>JS Lesson 3: Память и Формы</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; padding: 40px; background: #f0f2f5; }
+        .demo-section { background: white; padding: 20px; border-radius: 10px; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 500px; }
+        input { padding: 10px; margin-top: 5px; margin-bottom: 5px; width: 100%; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 10px 15px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; margin-top: 10px; }
+        .error { color: red; font-size: 12px; display: none; }
+             /* Стили для списка дел */
+        .task-list { list-style: none; padding: 0; width: 300px; }
+        .task-item { 
+            background: white; margin-bottom: 10px; padding: 10px; 
+            border-radius: 5px; display: flex; justify-content: space-between;
+            align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .task-item.completed { text-decoration: line-through; opacity: 0.6; }
+        .task-item span { flex-grow: 1; }
+        .buttons-group { display: flex; gap: 5px; }
+        .delete-btn, .edit-btn, .save-btn, .cancel-btn { 
+            color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer; font-size: 12px;
+        }
+        .delete-btn { background: #ff4d4d; }
+        .edit-btn { background: #2196F3; }
+        .save-btn { background: #4caf50; }
+        .cancel-btn { background: #ff9800; }
+        .delete-btn span, .edit-btn span { pointer-events: none; }
+    </style>
+</head>
+<body>
+    <h2>Занятие 3: LocalStorage, Формы, Валидация</h2>
+
+    <div class="demo-section">
+        <h3 id="welcome-title">1. Приветствие (LocalStorage)</h3>
+        <input type="text" id="name-input" placeholder="Введите ваше имя">
+        <button id="save-name">Запомнить меня</button>
+        <button id="clear-name" onclick="localStorage.removeItem('userName'); alert('Имя удалено из памяти!'); location.reload();">Забыть меня</button>
+    </div>
+
+    <div class="demo-section">
+        <h3>2. Форма регистрации (FormData и Валидация)</h3>
+        <form id="registration-form">
+            <input type="text" name="username" placeholder="Имя пользователя (мин 3 симв)" minlength="3" required>
+            <input type="email" name="email" placeholder="Email (RegExp)" required>
+            <input type="password" name="password" id="password" placeholder="Пароль (мин 6 симв)" minlength="6" required>
+            <input type="password" name="password2" id="password2" placeholder="Подтвердите пароль" required>
+            <p class="error" id="password-match-error">Пароли не совпадают!</p>
+            <p class="error" id="password-complexity-error">Пароль должен быть минимум 8 символов, содержать одну цифру, одну заглавную букву и один специальный символ.</p>
+            <button type="submit">Зарегистрироваться</button>
+        </form>
+    </div>
+    <div class="demo-section" id="profile-section" style="display: none;">
+        <h3>Настройки профиля</h3>
+        <p>Имя: <strong id="profile-name"></strong></p>
+        <p>Email: <strong id="profile-email"></strong></p>
+        <button id="logout-btn">Выйти</button>
+    </div>
+     <div>
+            <h3>Список задач </h3>
+            <input type="text" id="search-input" placeholder="Поиск задач...">
+            <button id="add-task-btn">Добавить задачу</button>
+            <ul id="task-parent" class="task-list">
+                
+            </ul>
+        </div>
+    <script src="script.js"></script>
+</body>
+</html>
